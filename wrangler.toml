@@ -1,0 +1,8 @@
+name = "nossos-domingos"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nossos-domingos"
+database_id = "3d690dde-194c-4a1b-a8a4-5f28c880f89c"
