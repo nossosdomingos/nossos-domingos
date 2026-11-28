@@ -530,12 +530,17 @@ const CHAVE='saidas3-'+CASAL_ID;
 function estavel(o){return JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v)}
 function arruma(d){ d=Object.assign(structuredClone(PADRAO),d); return d; }
 function salvarLocal(){try{localStorage.setItem(CHAVE,JSON.stringify(dados))}catch(e){}}
-function salvar(parcial){salvarLocal(); if(salvarNuvem) salvarNuvem(parcial);}
+/* aparelho novo (sem copia local) so grava depois de receber os dados da nuvem, para nao apagar nada */
+let pronto=false;
+function salvar(parcial){
+  if(!pronto){setTimeout(()=>aviso('Ainda carregando os dados. Tente de novo em instantes'),0);return;}
+  salvarLocal(); if(salvarNuvem) salvarNuvem(parcial);
+}
 
 async function iniciar(){
-  try{const l=localStorage.getItem(CHAVE); if(l) dados=arruma(JSON.parse(l));}catch(e){}
+  try{const l=localStorage.getItem(CHAVE); if(l){dados=arruma(JSON.parse(l)); pronto=true;}}catch(e){}
   renderAbas(); render();
-  if(!FIREBASE_CONFIG){status('','Salvo só neste aparelho');return;}
+  if(!FIREBASE_CONFIG){pronto=true;status('','Salvo só neste aparelho');return;}
   try{
     const V='11.0.2';
     const {initializeApp}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
@@ -548,7 +553,12 @@ async function iniciar(){
       catch(e){ if(e.code==='not-found') await fs.setDoc(ref,dados); else status('erro','Não salvou. Confira a internet'); }
     };
     fs.onSnapshot(ref,{includeMetadataChanges:true},snap=>{
-      if(!snap.exists()){fs.setDoc(ref,dados);return;}
+      if(!snap.exists()){
+        /* so cria o documento quando o SERVIDOR confirma que ele nao existe */
+        if(snap.metadata.fromCache){status('','Sem internet: os dados carregam quando voltar');return;}
+        pronto=true; fs.setDoc(ref,dados); return;
+      }
+      pronto=true;
       const novo=arruma(snap.data()), mudou=estavel(novo)!==estavel(dados);
       const a=document.activeElement, digitando=a&&/INPUT|SELECT/.test(a.tagName)&&a.closest('#conteudo');
       dados=novo; salvarLocal();
