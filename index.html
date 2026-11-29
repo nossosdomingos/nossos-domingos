@@ -66,7 +66,6 @@ main{padding-top:var(--topo)}
 /* faixa em movimento */
 .faixa{padding:22px 0 16px;overflow:hidden;background:var(--ameixa)}
 .faixa-trilho{display:flex;width:max-content;animation:corre 70s linear infinite;align-items:center}
-@media (hover:hover){.faixa:hover .faixa-trilho{animation-play-state:paused}}
 .faixa .item{width:clamp(80px,7vw,112px);aspect-ratio:1;flex:none;margin-right:16px;border-radius:22px;border:4px solid #fff;animation:pula 1.5s ease-in-out infinite}
 .faixa .item:nth-child(even){animation-delay:-.75s}
 .faixa .item:nth-child(3n){animation-delay:-.35s}
@@ -147,6 +146,12 @@ main{padding-top:var(--topo)}
 .peca .x{position:absolute;top:-6px;right:-6px;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--vermelho);border:2px solid var(--vermelho);font-weight:900;font-size:15px;display:grid;place-items:center}
 .peca.fora img{opacity:.45;filter:grayscale(1)}
 .peca.fora span{position:absolute;left:6px;right:6px;bottom:8px;background:var(--ameixa);color:#fff;border-radius:999px;font-size:12px;font-weight:900;padding:3px}
+.folha.ampla{max-width:1100px}
+.novo-fig{grid-column:1/-1;justify-self:start;display:flex;align-items:center;gap:12px;text-align:left;font-weight:900;font-size:16px;padding:0}
+.novo-fig img,.novo-fig i{width:72px;height:72px;border-radius:20px;flex:none}
+.novo-fig img{border:3px solid var(--rosa)}
+.novo-fig i{display:grid;place-items:center;border:3px dashed var(--rosa-forte);color:var(--rosa-forte);font-style:normal;font-size:34px;background:var(--fundo)}
+.novo-fig small{display:block;font-size:13px;color:var(--ameixa-suave);font-weight:800}
 .filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .filtros .pilula{height:42px;padding:8px 16px;font-size:15px}
 .linha{display:grid;grid-template-columns:64px minmax(0,1fr) 170px 44px;gap:10px;align-items:center;background:#fff;border-radius:22px;padding:10px 12px;border:2px solid var(--rosa)}
@@ -167,7 +172,7 @@ main{padding-top:var(--topo)}
 @media (max-width:760px){
   .linha{grid-template-columns:64px minmax(0,1fr) 44px;grid-template-areas:"f n x" "p p p"}
   .linha .troca{grid-area:f}.linha .nome{font-size:16px;padding:6px 2px}.linha .nome{grid-area:n}.linha .preco{grid-area:p}.linha .lixo{grid-area:x}
-  .novo{grid-template-columns:1fr 1fr}.novo label:first-child{grid-column:1/-1}.novo .pilula{grid-column:1/-1;justify-content:center}
+  .novo{grid-template-columns:1fr 1fr}.novo label:first-of-type{grid-column:1/-1}.novo .pilula{grid-column:1/-1;justify-content:center}
 }
 .pilula{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:900;font-size:16px;background:#fff;border:2px solid var(--ameixa);transition:transform .15s;height:48px}
 .pilula:active{transform:scale(.96)}
@@ -204,6 +209,7 @@ main{padding-top:var(--topo)}
 .toast{visibility:hidden;position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,140%);background:var(--ameixa);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;z-index:60;transition:transform .3s;width:max-content;max-width:92vw;text-align:center}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 footer{text-align:center;padding:50px 20px 40px;color:var(--ameixa-suave);font-weight:700;font-size:14px}
+.botao-fig{padding:0;border-radius:22px;display:inline-block;transition:transform .15s}.botao-fig:active{transform:scale(.9)}
 footer .item{width:84px;height:84px;border-radius:22px;border:4px solid #fff;margin:0 auto 8px;animation:boia 3s ease-in-out infinite}
 
 /* ===== Abertura ===== */
@@ -254,13 +260,13 @@ a.addEventListener("click",fim);setTimeout(fim,4300)})();
 const CASAL_ID = "daniel-e-malu-187937e3";
 
 /* figurinhas em fig/<id>.webp: [id, mexe, tipo: f=foto, b=fundo branco, r=recortada] */
-const FIGS = [["7fb17f2988",1,"f"],["7fad41ade6",0,"f"],["07ff48a514",0,"r"],["dd935d4ce8",0,"f"],["fcddd79d3a",1,"f"],["2088714408",1,"f"],["c6df90c124",0,"f"],["829aef7a17",0,"f"],["74f4fd13ca",1,"f"],["2067f91008",0,"f"],["807a6c490b",0,"f"],["c22a518a85",0,"f"],["99eed066d2",0,"f"],["8ced6afe73",1,"f"],["7a10c03f3e",0,"f"],["c1a5310640",0,"b"],["ec9f7b7eb1",0,"f"],["7cab3d060a",1,"f"],["452463362b",1,"f"],["36c8e421ec",1,"f"],["eff3d021fd",1,"f"],["29336b8fe1",1,"f"],["4c32854a35",0,"b"],["3015198033",1,"b"],["5c72a5f1fa",0,"f"],["72acd3cf52",1,"r"],["eab66a4974",1,"f"],["d64fbcc9b3",0,"f"],["290e0e4b1d",0,"r"],["68a10d1f07",1,"f"],["85c5d30bdb",0,"r"],["7dbf54c906",0,"f"],["1bcdd56c61",0,"f"],["059b8d0980",1,"f"],["9d9c498d79",0,"r"],["c0e0f984d0",0,"r"],["4470d4bdcc",0,"f"],["d6844a6369",0,"b"],["ba46a5620c",0,"r"],["00e02a50c9",0,"f"],["1ede63a421",0,"f"],["2c08f19161",0,"f"],["6d5a2bf916",0,"f"],["3097421c38",1,"f"],["dd9621b5be",1,"f"],["415471fed0",1,"r"],["6162f82b82",0,"f"],["07aeaadda6",0,"f"],["b39e93f92b",0,"f"],["198182a356",0,"f"],["a8c8293ff3",0,"f"],["b7fbe04b72",0,"r"],["27b8287391",1,"f"],["9a7d30b969",0,"f"],["fa4a66c4df",0,"f"],["1a67a065c8",1,"f"],["246ac31817",1,"f"],["6d6dc21e9b",1,"r"],["6d806ec7ee",0,"f"],["9421d1a041",0,"f"],["b7b340ed35",0,"f"],["74c0669d30",0,"f"],["0d0a60d2d8",0,"f"],["0174396ae7",0,"f"],["13707b1ac1",0,"f"],["204c57a75d",1,"f"],["7d46717f11",1,"r"],["266ca89446",1,"f"],["90b8b0b8cb",1,"f"],["01b3526161",1,"b"],["24a0d6b823",0,"r"],["10ab0625bd",1,"b"],["4f84801fea",1,"f"],["4cd272dda0",1,"f"],["825d31d03a",1,"b"],["38f3c81b68",0,"f"],["156f9247b0",0,"f"],["fb7c4262d4",1,"f"],["5fce04392f",1,"f"],["6e91fd9db4",0,"r"],["09491a548b",0,"f"],["ff61f1f7fb",0,"f"],["4fd2ce25e8",0,"r"],["40aeb97edf",1,"r"],["3a0f7e7114",0,"f"],["f3ec273af5",0,"f"],["f670cf09bd",1,"f"],["3e713cbe3e",0,"r"],["2d2fc26e61",1,"f"],["a9e07d895b",0,"f"],["7bff23cfcd",0,"r"],["8052a1cf80",0,"f"],["ed52bd5465",0,"b"],["7b15b1bf62",1,"f"],["beea731f19",0,"f"],["ed1cf22241",0,"f"],["c748e7ef2e",1,"f"],["919691de34",0,"f"],["1c6923c84f",0,"b"],["8f3b6b17f0",0,"f"],["4b472b75a4",0,"f"],["048ee11927",0,"r"],["396e9962a3",0,"b"],["5001e8ba14",0,"f"],["44996f5802",0,"r"],["889d54e550",0,"f"],["03653731ba",0,"f"],["8aa0cbf7f7",0,"f"],["e376f96eae",0,"r"],["a6054013d8",0,"f"],["a59123e573",0,"f"],["add653cd0b",0,"f"],["a179fc959b",0,"f"],["ae28109ec0",0,"f"],["a014ca5e8f",0,"f"],["a45e4f4972",0,"f"],["a556e6f637",0,"f"]].map(([id,a,t])=>({id,a,t}));
+const FIGS = [["7fb17f2988",1,"f"],["7fad41ade6",0,"f"],["07ff48a514",0,"r"],["dd935d4ce8",0,"f"],["fcddd79d3a",1,"f"],["2088714408",1,"f"],["c6df90c124",0,"f"],["829aef7a17",0,"f"],["74f4fd13ca",1,"f"],["2067f91008",0,"f"],["807a6c490b",0,"f"],["c22a518a85",0,"f"],["99eed066d2",0,"f"],["8ced6afe73",1,"f"],["7a10c03f3e",0,"f"],["c1a5310640",0,"b"],["ec9f7b7eb1",0,"f"],["7cab3d060a",1,"f"],["452463362b",1,"f"],["36c8e421ec",1,"f"],["eff3d021fd",1,"f"],["29336b8fe1",1,"f"],["4c32854a35",0,"b"],["3015198033",1,"b"],["5c72a5f1fa",0,"f"],["72acd3cf52",1,"r"],["eab66a4974",1,"f"],["d64fbcc9b3",0,"f"],["290e0e4b1d",0,"f"],["68a10d1f07",1,"f"],["85c5d30bdb",0,"f"],["7dbf54c906",0,"f"],["1bcdd56c61",0,"f"],["059b8d0980",1,"f"],["9d9c498d79",0,"f"],["c0e0f984d0",0,"f"],["4470d4bdcc",0,"f"],["d6844a6369",0,"b"],["ba46a5620c",0,"r"],["00e02a50c9",0,"f"],["1ede63a421",0,"f"],["2c08f19161",0,"f"],["6d5a2bf916",0,"f"],["3097421c38",1,"f"],["dd9621b5be",1,"f"],["415471fed0",1,"r"],["6162f82b82",0,"f"],["07aeaadda6",0,"f"],["b39e93f92b",0,"f"],["198182a356",0,"f"],["a8c8293ff3",0,"f"],["b7fbe04b72",0,"r"],["27b8287391",1,"f"],["9a7d30b969",0,"f"],["fa4a66c4df",0,"f"],["1a67a065c8",1,"f"],["246ac31817",1,"f"],["6d6dc21e9b",1,"r"],["6d806ec7ee",0,"f"],["9421d1a041",0,"f"],["b7b340ed35",0,"f"],["74c0669d30",0,"f"],["0d0a60d2d8",0,"f"],["0174396ae7",0,"f"],["13707b1ac1",0,"f"],["204c57a75d",1,"f"],["7d46717f11",1,"r"],["266ca89446",1,"f"],["90b8b0b8cb",1,"f"],["01b3526161",1,"b"],["24a0d6b823",0,"f"],["10ab0625bd",1,"b"],["4f84801fea",1,"f"],["4cd272dda0",1,"f"],["825d31d03a",1,"b"],["38f3c81b68",0,"f"],["156f9247b0",0,"f"],["fb7c4262d4",1,"f"],["5fce04392f",1,"f"],["6e91fd9db4",0,"r"],["09491a548b",0,"f"],["ff61f1f7fb",0,"f"],["4fd2ce25e8",0,"r"],["40aeb97edf",1,"f"],["3a0f7e7114",0,"f"],["f3ec273af5",0,"f"],["f670cf09bd",1,"f"],["3e713cbe3e",0,"r"],["2d2fc26e61",1,"f"],["a9e07d895b",0,"f"],["7bff23cfcd",0,"r"],["8052a1cf80",0,"f"],["ed52bd5465",0,"b"],["7b15b1bf62",1,"f"],["beea731f19",0,"f"],["ed1cf22241",0,"f"],["c748e7ef2e",1,"f"],["919691de34",0,"f"],["1c6923c84f",0,"b"],["8f3b6b17f0",0,"f"],["4b472b75a4",0,"f"],["048ee11927",0,"f"],["396e9962a3",0,"b"],["5001e8ba14",0,"f"],["44996f5802",0,"r"],["889d54e550",0,"f"],["03653731ba",0,"f"],["8aa0cbf7f7",0,"f"],["e376f96eae",0,"r"],["a6054013d8",0,"f"],["a59123e573",1,"f"],["add653cd0b",0,"f"],["a179fc959b",0,"f"],["ae28109ec0",0,"f"],["a014ca5e8f",0,"f"],["a45e4f4972",0,"f"],["a556e6f637",0,"f"]].map(([id,a,t])=>({id,a,t}));
 /* so bichinhos enfeitam a faixa e o topo; o resto fica para escolher */
 const BICHOS = new Set(["7fb17f2988","7fad41ade6","dd935d4ce8","fcddd79d3a","c6df90c124","829aef7a17","74f4fd13ca","2067f91008","807a6c490b","c22a518a85","99eed066d2","8ced6afe73","7a10c03f3e","ec9f7b7eb1","7cab3d060a","452463362b","36c8e421ec","eff3d021fd","29336b8fe1","4c32854a35","3015198033","5c72a5f1fa","72acd3cf52","1bcdd56c61","9d9c498d79","4470d4bdcc","d6844a6369","ba46a5620c","00e02a50c9","3097421c38","dd9621b5be","415471fed0","6162f82b82","07aeaadda6","b39e93f92b","198182a356","a8c8293ff3","27b8287391","9a7d30b969","fa4a66c4df","1a67a065c8","246ac31817","6d806ec7ee","9421d1a041","b7b340ed35","74c0669d30","0d0a60d2d8","0174396ae7","13707b1ac1","204c57a75d","266ca89446","4f84801fea","4cd272dda0","38f3c81b68","156f9247b0","fb7c4262d4","5fce04392f","ff61f1f7fb","40aeb97edf","3a0f7e7114","f670cf09bd","a9e07d895b","7bff23cfcd","8052a1cf80","ed52bd5465","7b15b1bf62","beea731f19","ed1cf22241","919691de34","1c6923c84f","4b472b75a4","048ee11927","396e9962a3","889d54e550","03653731ba","8aa0cbf7f7","a6054013d8","a59123e573","add653cd0b","a179fc959b","ae28109ec0","a014ca5e8f","a45e4f4972","a556e6f637"]);
 const POR_ID = Object.fromEntries(FIGS.map(f=>[f.id,f]));
 const PADRAO_IDS = ["a6054013d8", "c22a518a85", "99eed066d2", "dd935d4ce8", "a59123e573", "add653cd0b", "74f4fd13ca", "a179fc959b", "ae28109ec0", "889d54e550"];
 const ABERTURA = ["1a67a065c8", "204c57a75d", "246ac31817", "266ca89446", "27b8287391", "3097421c38", "4cd272dda0", "4f84801fea", "74c0669d30", "74f4fd13ca", "7b15b1bf62", "807a6c490b", "829aef7a17", "889d54e550", "99eed066d2", "a179fc959b", "a59123e573", "a6054013d8", "add653cd0b", "ae28109ec0", "b7b340ed35", "c22a518a85", "c6df90c124", "dd935d4ce8", "dd9621b5be", "ec9f7b7eb1", "f670cf09bd"];
-const endereco = id=>'fig/'+id+'.webp';
+const endereco = id=>'fig/'+id+'.webp?v=2';   /* mude o numero se um arquivo mudar */
 (function(){var a=document.getElementById("abertura");if(!a)return;
 var fora={};try{fora=JSON.parse(localStorage.getItem("saidas3-"+CASAL_ID)).ocultas||{}}catch(e){}
 var d=ABERTURA.filter(function(i){return !fora[i]});if(!d.length)d=ABERTURA;
@@ -342,10 +348,10 @@ function calcula(escolhas, ignorar=null){
 /* ---------- abas ----------
    Para criar uma aba nova: adicione {id, nome, render, depois}. */
 const ABAS=[{id:'saidas',nome:'Saídas',render:renderSaidas,depois:ligarSaidas},
-  {id:'figurinhas',nome:'Figurinhas',render:renderFigurinhas,depois:ligarFigurinhas}];
+  ];
 let abaAtiva=ABAS[0].id;
 function renderAbas(){
-  $('#abas').innerHTML=ABAS.map(a=>`<button class="aba" role="tab" aria-selected="${a.id===abaAtiva}" data-aba="${a.id}">${esc(a.nome)}</button>`).join('');
+  $('#abas').innerHTML=ABAS.length<2?'':ABAS.map(a=>`<button class="aba" role="tab" aria-selected="${a.id===abaAtiva}" data-aba="${a.id}">${esc(a.nome)}</button>`).join('');
   $('#abas').onclick=e=>{const b=e.target.closest('[data-aba]');if(!b)return;abaAtiva=b.dataset.aba;renderAbas();render();scrollTo(0,0);};
 }
 function render(){
@@ -449,14 +455,26 @@ function renderSaidas(){
       <p class="dica">Toque no bichinho para trocar o de cada lugar.</p>
       <div class="lugares">${linhas||'<p>Nenhum lugar ainda. Adicione o primeiro aqui embaixo.</p>'}</div>
       <form class="novo" id="novo">
-        <label>Lugar novo<input class="campo" id="novoNome" placeholder="Nome do lugar" maxlength="40"></label>
-        <label>Preço médio (quanto gastam)<span class="preco"><span>R$</span><input id="novoPreco" inputmode="decimal" placeholder="quanto gastam"></span></label>
+        <button class="novo-fig" type="button" id="novoFig">${miolo()}</button>
+        <label>Lugar novo<input class="campo" id="novoNome" placeholder="Nome do lugar" maxlength="40" value="${esc(rascunho.nome)}"></label>
+        <label>Preço médio (quanto gastam)<span class="preco"><span>R$</span><input id="novoPreco" inputmode="decimal" placeholder="quanto gastam" value="${esc(rascunho.preco)}"></span></label>
         <button class="pilula rosa" type="submit">Adicionar lugar</button>
       </form>
     </div></div>
   </section>
 
-  <footer>${foto(e[2%n].id,'item')}</footer>`;
+  <footer><button class="botao-fig" id="botaoFig" type="button" aria-label="Abrir as figurinhas">${foto(e[2%n].id,'item')}</button></footer>`;
+}
+
+/* o que esta sendo digitado no lugar novo nao se perde se a tela atualizar */
+let rascunho={nome:'',preco:'',fig:null};
+const miolo=()=>rascunho.fig&&visivel(rascunho.fig)
+  ?`${foto(rascunho.fig)}<span>Bichinho escolhido<small>Toque para trocar</small></span>`
+  :`<i aria-hidden="true">+</i><span>Escolher bichinho<small>Se quiser</small></span>`;
+function bichoDoNovo(){
+  const por=id=>{rascunho.fig=id; const b=$('#novoFig'); if(b) b.innerHTML=miolo();};
+  $('#folha').scrollTop=0;
+  escolherBichinho({titulo:'Bichinho do lugar novo', sub:'Toque no que combina. Se não escolher, o app coloca um.', atual:rascunho.fig, aoEscolher:por, semEscolha:rascunho.fig?()=>por(null):null});
 }
 
 const lerValor = t=>{ t=String(t).replace(/[^\d,.]/g,''); if(t.includes(',')) t=t.replace(/\./g,'').replace(',','.'); const v=parseFloat(t); return isNaN(v)?null:Math.round(Math.max(0,v)*100)/100; };
@@ -489,62 +507,88 @@ function ligarSaidas(){
       dados.restaurantes=dados.restaurantes.filter(x=>x.id!==r.id); salvar({restaurantes:dados.restaurantes}); render(); aviso(`${r.nome} removido`);
     });
   });
+  $('#novoFig').onclick=bichoDoNovo;
+  $('#novoNome').oninput=e=>rascunho.nome=e.target.value;
+  $('#novoPreco').oninput=e=>rascunho.preco=e.target.value;
+  const bf=$('#botaoFig'); if(bf) bf.onclick=abrirGaleria;
   $('#novo').onsubmit=e=>{
     e.preventDefault(); const nome=$('#novoNome').value.trim();
     if(!nome){$('#novoNome').focus();aviso('Escreva o nome do lugar');return}
-    dados.restaurantes.push({id:'r'+Date.now().toString(36),nome,preco:lerValor($('#novoPreco').value)});
+    const item={id:'r'+Date.now().toString(36),nome,preco:lerValor($('#novoPreco').value)};
+    if(rascunho.fig&&visivel(rascunho.fig)) item.fig=rascunho.fig;
+    if(!pronto){salvar({});return}
+    dados.restaurantes.push(item); rascunho={nome:'',preco:'',fig:null};
     salvar({restaurantes:dados.restaurantes}); render(); aviso(`${nome} adicionado`);
   };
 }
 function trocarMes(n){ mesAtual=new Date(mesAtual.getFullYear(),mesAtual.getMonth()+n,1); render(); }
 
-/* ---------- escolher o bichinho de um lugar ---------- */
+/* ---------- janelas de figurinhas ---------- */
+const pilula=(valor,nome,atual)=>`<button class="pilula${valor===atual?' cheia':''}" type="button" aria-pressed="${valor===atual}" data-filtro="${valor}">${nome}</button>`;
+function mostraFolha(html,classe=''){
+  $('#folha').innerHTML='<div class="puxador"></div>'+html;
+  $('#folha').classList.toggle('ampla',classe==='ampla');
+  $('#veu').classList.add('on'); $('#folha').classList.add('on');
+}
+/* escolher um bichinho: serve para um lugar que ja existe e para o lugar novo */
 let soMexem=false;
-function abrirBichinhos(idLugar){
-  const r=lugar(idLugar); if(!r) return;
-  const atual=figDe(r), l=visiveis().filter(f=>!soMexem||f.a);
-  $('#folha').innerHTML=`<div class="puxador"></div>
-    <h3 id="folha-titulo">Bichinho de ${esc(r.nome)}</h3>
-    <p class="sub">${r.preco==null?'Ainda sem preço.':`Preço médio: ${brl(r.preco)}.`} Toque no que combina.</p>
-    <div class="filtros"><button class="pilula${soMexem?'':' cheia'}" data-filtro="0">Todas</button><button class="pilula${soMexem?' cheia':''}" data-filtro="1">Só as que mexem</button><button class="pilula" id="fechaFolha">Fechar</button></div>
-    <div class="grade" role="radiogroup">${l.map(f=>`<button class="peca" role="radio" aria-checked="${f.id===atual}" aria-label="Escolher esta figurinha" data-peca="${f.id}">${foto(f.id,'','loading="lazy"')}</button>`).join('')}</div>`;
+function escolherBichinho({titulo,sub,atual,aoEscolher,semEscolha}){
+  const l=visiveis().filter(f=>!soMexem||f.a), de=arguments[0];
+  mostraFolha(`<h3 id="folha-titulo">${esc(titulo)}</h3>
+    <p class="sub">${esc(sub)}</p>
+    <div class="filtros">${pilula('todas','Todas',soMexem?'mexem':'todas')}${pilula('mexem','Só as que mexem',soMexem?'mexem':'todas')}${semEscolha?'<button class="pilula" type="button" id="semBicho">Sem escolher</button>':''}<button class="pilula" type="button" id="fechaFolha">Fechar</button></div>
+    <div class="grade" role="radiogroup">${l.map(f=>`<button class="peca" type="button" role="radio" aria-checked="${f.id===atual}" aria-label="Escolher esta figurinha" data-peca="${f.id}">${foto(f.id,'','loading="lazy"')}</button>`).join('')}</div>`);
   $('#folha').onclick=e=>{
     if(e.target.closest('#fechaFolha')) return fecharFolha();
-    const fl=e.target.closest('[data-filtro]'); if(fl){soMexem=fl.dataset.filtro==='1';return abrirBichinhos(idLugar);}
+    if(e.target.closest('#semBicho')){fecharFolha();return semEscolha();}
+    const fl=e.target.closest('[data-filtro]'); if(fl){soMexem=fl.dataset.filtro==='mexem';escolherBichinho(de);$('#folha').scrollTop=0;return}
     const b=e.target.closest('[data-peca]'); if(!b) return;
-    const alvo=lugar(idLugar); if(!alvo) return fecharFolha();
-    alvo.fig=b.dataset.peca; salvar({restaurantes:dados.restaurantes}); fecharFolha(); render(); aviso(`Bichinho de ${alvo.nome} trocado`);
+    fecharFolha(); aoEscolher(b.dataset.peca);
   };
-  $('#veu').classList.add('on'); $('#folha').classList.add('on'); $('#folha').scrollTop=0;
+}
+function abrirBichinhos(idLugar){
+  const r=lugar(idLugar); if(!r) return;
+  $('#folha').scrollTop=0;
+  escolherBichinho({titulo:`Bichinho de ${r.nome}`, sub:`${r.preco==null?'Ainda sem preço.':`Preço médio: ${brl(r.preco)}.`} Toque no que combina.`, atual:figDe(r),
+    aoEscolher:id=>{const alvo=lugar(idLugar); if(!alvo) return; alvo.fig=id; salvar({restaurantes:dados.restaurantes}); render(); aviso(`Bichinho de ${alvo.nome} trocado`);}});
 }
 
-/* ---------- aba Figurinhas: apagar e trazer de volta ---------- */
-let verApagadas=false;
-function renderFigurinhas(){
+/* todas as figurinhas: apagar e trazer de volta */
+let filtroGaleria='todas';
+function galeria(){
   const tem=FIGS.filter(f=>visivel(f.id)).sort((a,b)=>b.a-a.a), fora=FIGS.filter(f=>!visivel(f.id));
-  return `<section class="secao">
-    <div class="cabeca"><h2>Figurinhas</h2><strong>${tem.length} no app</strong></div>
-    <p class="dica" style="padding:0 0 18px">Toque no ✕ para apagar. Dá para trazer de volta depois, e vale para os dois celulares.</p>
-    <div class="grade larga">${tem.map(f=>`<div class="peca">${foto(f.id,'','loading="lazy"')}<button class="x" data-apagar="${f.id}" aria-label="Apagar figurinha">✕</button></div>`).join('')}</div>
-  </section>
-  ${fora.length?`<section class="secao">
-    <button class="sanfona" id="apagadas" aria-expanded="${verApagadas}"><h2>Apagadas<small> ${fora.length}</small></h2><span class="seta" aria-hidden="true">${SETA}</span></button>
-    ${verApagadas?`<div class="grade larga" style="padding-top:18px">${fora.map(f=>`<button class="peca fora" data-voltar="${f.id}" aria-label="Trazer figurinha de volta">${foto(f.id,'','loading="lazy"')}<span>trazer de volta</span></button>`).join('')}</div>`:''}
-  </section>`:''}<footer></footer>`;
+  const apagadas=filtroGaleria==='apagadas';
+  const l=apagadas?fora:tem.filter(f=>filtroGaleria==='todas'||(filtroGaleria==='mexem')===!!f.a);
+  const peca=f=>apagadas
+    ?`<button class="peca fora" type="button" data-voltar="${f.id}" aria-label="Trazer figurinha de volta">${foto(f.id,'','loading="lazy"')}<span>voltar</span></button>`
+    :`<div class="peca">${foto(f.id,'','loading="lazy"')}<button class="x" type="button" data-apagar="${f.id}" aria-label="Apagar figurinha">✕</button></div>`;
+  mostraFolha(`<h3 id="folha-titulo">Figurinhas</h3>
+    <p class="sub">${tem.length} no app · ${fora.length} apagada${fora.length===1?'':'s'}. ${apagadas?'Toque para trazer de volta.':'Toque no ✕ para apagar.'}</p>
+    <div class="filtros">${pilula('todas','Todas',filtroGaleria)}${pilula('mexem','Só as que mexem',filtroGaleria)}${pilula('paradas','Paradas',filtroGaleria)}${pilula('apagadas',`Apagadas (${fora.length})`,filtroGaleria)}<button class="pilula" type="button" id="fechaFolha">Fechar</button></div>
+    ${l.length?`<div class="grade">${l.map(peca).join('')}</div>`:`<p class="sub">${apagadas?'Nenhuma figurinha apagada.':'Nenhuma figurinha aqui.'}</p>`}`,'ampla');
+  $('#folha').onclick=e=>{
+    if(e.target.closest('#fechaFolha')) return fecharFolha();
+    const fl=e.target.closest('[data-filtro]'); if(fl){filtroGaleria=fl.dataset.filtro;galeria();$('#folha').scrollTop=0;return}
+    const x=e.target.closest('[data-apagar]');
+    if(x){ if(FIGS.filter(f=>visivel(f.id)).length<=1) return aviso('Deixe pelo menos uma'); return marcarFigurinha(x.dataset.apagar,1); }
+    const v=e.target.closest('[data-voltar]'); if(v) marcarFigurinha(v.dataset.voltar,0);
+  };
 }
+function abrirGaleria(){ filtroGaleria='todas'; galeria(); $('#folha').scrollTop=0; }
 function marcarFigurinha(id,apagada){
   if(!pronto){salvar({});return}
+  const onde=$('#folha').scrollTop;
   dados.ocultas=Object.assign({},dados.ocultas,{[id]:apagada});
-  salvar({['ocultas.'+id]:apagada}); render(); aviso(apagada?'Figurinha apagada':'Figurinha de volta');
+  salvar({['ocultas.'+id]:apagada}); render(); galeria(); $('#folha').scrollTop=onde;
+  aviso(apagada?'Figurinha apagada':'Figurinha de volta');
 }
-function ligarFigurinhas(){
-  document.querySelectorAll('[data-apagar]').forEach(b=>b.onclick=()=>{
-    if(FIGS.filter(f=>visivel(f.id)).length<=1){aviso('Deixe pelo menos uma');return}
-    marcarFigurinha(b.dataset.apagar,1);
-  });
-  document.querySelectorAll('[data-voltar]').forEach(b=>b.onclick=()=>marcarFigurinha(b.dataset.voltar,0));
-  const s=$('#apagadas'); if(s) s.onclick=()=>{verApagadas=!verApagadas;render();};
-}
+/* o bichinho do rodape vai mudando */
+let vez=0;
+setInterval(()=>{
+  const img=document.querySelector('#botaoFig img'); if(!img||document.hidden) return;
+  const l=enfeites(), f=l[++vez%l.length];
+  img.src=endereco(f.id); img.className=`fig t-${f.t} item`;
+},3000);
 
 /* ---------- escolher o lugar do domingo ---------- */
 function abrirFolha(k){
@@ -574,7 +618,7 @@ function abrirFolha(k){
     const b=e.target.closest('[data-v]'); if(!b) return;
     escolher(k,b.dataset.v||null); fecharFolha();
   };
-  $('#veu').classList.add('on'); $('#folha').classList.add('on'); $('#folha').scrollTop=0;
+  $('#folha').classList.remove('ampla'); $('#veu').classList.add('on'); $('#folha').classList.add('on'); $('#folha').scrollTop=0;
 }
 function fecharFolha(){ $('#veu').classList.remove('on'); $('#folha').classList.remove('on'); }
 $('#veu').onclick=()=>{fecharFolha();fecharDialogo();};
