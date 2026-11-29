@@ -1,6 +1,6 @@
 // Dados do casal no Cloudflare D1. Uma unica linha (id 'casal') com um JSON.
 // So le e altera: nao cria nem apaga a linha, para um aparelho novo nunca sobrescrever tudo.
-const CAMPO = /^(orcamento|restaurantes|meses\.\d{4}_\d{2})$/;
+const CAMPO = /^(orcamento|restaurantes|meses\.\d{4}_\d{2}|ocultas\.[a-f0-9]{10})$/;
 const LIMITE = 200 * 1024;
 
 const resposta = (corpo, status = 200) => new Response(JSON.stringify(corpo), {
@@ -12,6 +12,7 @@ const objeto = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 function valido(campo, v) {
   if (campo === 'orcamento') return typeof v === 'number' && Number.isFinite(v) && v > 0;
   if (campo === 'restaurantes') return Array.isArray(v) && v.every(r => objeto(r) && typeof r.id === 'string' && typeof r.nome === 'string');
+  if (campo.startsWith('ocultas.')) return v === 0 || v === 1;
   return objeto(v) && Object.values(v).every(x => typeof x === 'string');
 }
 
@@ -33,8 +34,10 @@ export async function onRequestPost({ request, env }) {
   const campos = objeto(parcial) ? Object.entries(parcial) : [];
   if (!campos.length || campos.length > 24 || !campos.every(([c, v]) => CAMPO.test(c) && valido(c, v))) return resposta({ erro: 'campo' }, 400);
   const comandos = campos.map(([c, v]) => {
-    const caminho = c.startsWith('meses.') ? `$.meses."${c.slice(6)}"` : `$.${c}`;
-    return env.DB.prepare("UPDATE casal SET dados = json_set(dados, ?1, json(?2)), versao = versao + 1, atualizado = datetime('now') WHERE id = 'casal' AND length(dados) + length(?2) < 500000")
+    const [grupo, chave] = c.split('.');
+    const caminho = chave ? `$.${grupo}."${chave}"` : `$.${grupo}`;
+    // json_insert cria a lista de apagadas na primeira vez e nao mexe se ja existir
+    return env.DB.prepare("UPDATE casal SET dados = json_set(json_insert(dados, '$.ocultas', json('{}')), ?1, json(?2)), versao = versao + 1, atualizado = datetime('now') WHERE id = 'casal' AND length(dados) + length(?2) < 500000")
       .bind(caminho, JSON.stringify(v));
   });
   const feitos = await env.DB.batch(comandos);
