@@ -43,7 +43,7 @@ h1,h2,h3,.disp{font-family:var(--display);font-variation-settings:"SOFT" 100;fon
 
 .fig{object-fit:cover;background:var(--rosa-claro)}
 .fig.t-b{object-fit:contain;background:#fff}
-.fig.t-r{object-fit:contain}
+.fig.t-r{object-fit:contain;background:transparent!important;border-color:transparent!important;box-shadow:none!important;border-radius:0!important;filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 8px 9px rgba(74,29,51,.28))}
 
 /* topo */
 .topo{position:fixed;inset:0 0 auto 0;z-index:30;height:var(--topo);display:flex;align-items:center;gap:14px;padding:0 max(18px,env(safe-area-inset-left));background:rgba(255,241,245,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -63,19 +63,18 @@ main{padding-top:var(--topo)}
 .capa{position:relative;max-width:980px;margin:0 auto;padding:34px 20px 30px;display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,28px)}
 .capa h1{font-weight:700;font-size:clamp(46px,11vw,118px);line-height:.9;letter-spacing:-.035em;text-align:center}
 .capa h1 em{display:block;font-weight:500;font-style:italic;letter-spacing:-.02em;color:var(--rosa-escuro)}
-.colada{flex:none;width:clamp(62px,13vw,132px);aspect-ratio:1;border-radius:20px;border:5px solid #fff;box-shadow:var(--sombra-fig);padding:0;overflow:hidden}
-.colada img{width:100%;height:100%;border-radius:0}
-.colada:nth-of-type(1){transform:rotate(-8deg) translateY(-10px)}
-.colada:nth-of-type(2){transform:rotate(7deg) translateY(14px)}
-.colada.mexe{animation:balanca .6s var(--mola)}
-@keyframes balanca{0%{scale:1}30%{scale:1.14 .88}60%{scale:.94 1.06}100%{scale:1}}
+.colada{flex:none;width:clamp(68px,13vw,132px);height:auto;aspect-ratio:1;border-radius:22px;border:5px solid #fff;box-shadow:var(--sombra-fig);cursor:pointer;animation:boia 3.6s ease-in-out infinite}
+.colada:nth-of-type(1){margin-top:-28px}
+.colada:nth-of-type(2){margin-top:34px;animation-delay:-1.8s}
+.colada.mexe{animation:balanca .6s var(--mola),boia 3.6s ease-in-out infinite}
+@keyframes balanca{0%{scale:1}30%{scale:1.16 .86}60%{scale:.93 1.07}100%{scale:1}}
 
 /* faixa em movimento */
 .faixa{padding:16px 0 14px;overflow:hidden;background:var(--ameixa)}
 .faixa-trilho{display:flex;width:max-content;animation:corre 70s linear infinite;align-items:center}
 .faixa .item{width:clamp(70px,6vw,96px);aspect-ratio:1;flex:none;margin-right:14px;border-radius:18px;border:4px solid #fff;animation:pula 1.6s ease-in-out infinite}
-.faixa .item:nth-child(even){animation-delay:-.8s;rotate:3deg}
-.faixa .item:nth-child(3n){animation-delay:-.35s;rotate:-3deg}
+.faixa .item:nth-child(even){animation-delay:-.8s}
+.faixa .item:nth-child(3n){animation-delay:-.35s}
 @keyframes pula{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes corre{to{transform:translateX(-50%)}}
 
@@ -249,7 +248,6 @@ footer .item{width:84px;height:84px;border-radius:22px;border:4px solid #fff;mar
 @keyframes estoura{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r));opacity:0}}
 
 @media (max-width:640px){.topo{gap:8px;padding:0 14px}.marca{font-size:18px}.aba{padding:7px 11px;font-size:14px}.capa{padding:26px 14px 24px}.resumo{gap:6px 18px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* um unico momento de entrada: os domingos chegam um depois do outro */
 .primeira .domingo{animation:surge .55s var(--suave) both;animation-delay:calc(var(--i)*80ms + .1s)}
@@ -310,7 +308,7 @@ const BICHOS = new Set(["7fb17f2988","7fad41ade6","dd935d4ce8","fcddd79d3a","c6d
 const POR_ID = Object.fromEntries(FIGS.map(f=>[f.id,f]));
 const PADRAO_IDS = ["a6054013d8", "c22a518a85", "99eed066d2", "dd935d4ce8", "a59123e573", "add653cd0b", "74f4fd13ca", "a179fc959b", "ae28109ec0", "889d54e550"];
 const ABERTURA = ["e2c1a7ebee", "1a67a065c8", "204c57a75d", "246ac31817", "266ca89446", "27b8287391", "3097421c38", "4cd272dda0", "4f84801fea", "74c0669d30", "74f4fd13ca", "7b15b1bf62", "807a6c490b", "829aef7a17", "889d54e550", "99eed066d2", "a179fc959b", "a59123e573", "a6054013d8", "add653cd0b", "ae28109ec0", "b7b340ed35", "c22a518a85", "c6df90c124", "dd935d4ce8", "dd9621b5be", "ec9f7b7eb1", "f670cf09bd"];
-const endereco = id=>'fig/'+id+'.webp?v=2';   /* mude o numero se um arquivo mudar */
+const endereco = id=>'fig/'+id+'.webp?v=3';   /* mude o numero se um arquivo mudar */
 (function(){var a=document.getElementById("abertura");if(!a)return;
 var fora={};try{fora=JSON.parse(localStorage.getItem("saidas3-"+CASAL_ID)).ocultas||{}}catch(e){}
 var d=ABERTURA.filter(function(i){return !fora[i]});if(!d.length)d=ABERTURA;
@@ -432,7 +430,7 @@ function renderSaidas(){
       slot=`<button class="slot casa toca" data-escolher="${k}" aria-label="Dia ${dia}: em casa. Trocar"><div>${ICONE.casa}Fica em casa</div></button>`;
       nome='Em casa'; conta=`<span>Não gasta nada</span><span class="tag verde">R$ 0</span>`;
     } else if(r){
-      slot=`<button class="slot colado toca${ultimaColagem===k?' anima':''}" style="--g:${[-3,2.5,-1.5,3.5,-2.5][i%5]}deg" data-escolher="${k}" aria-label="Dia ${dia}: ${esc(r.nome)}. Trocar">${imagem(r)}</button>`;
+      slot=`<button class="slot colado toca${ultimaColagem===k?' anima':''}" style="--g:0deg" data-escolher="${k}" aria-label="Dia ${dia}: ${esc(r.nome)}. Trocar">${imagem(r)}</button>`;
       nome=esc(r.nome);
       conta = r.preco==null
         ? `<span>Falta o preço</span><span class="tag cinza">?</span>`
@@ -466,7 +464,7 @@ function renderSaidas(){
   const e=enfeites(), n=e.length;
   const faixa=[...e,...e].map(f=>foto(f.id,'item')).join('');
   const passo=Math.max(20,n*2.6), atraso=((performance.now()/1000)%passo).toFixed(2);
-  const capa=[0,1].map(i=>`<button class="colada" type="button" aria-hidden="true" tabindex="-1">${foto(e[(i*3+5)%n].id)}</button>`);
+  const capa=[0,1].map(i=>foto(e[(n-1-i*2+n)%n].id,'colada','aria-hidden="true"'));
   const legendaVazios = c.vazios
     ? (c.vazios>1?`Faltam ${c.vazios} domingos sem lugar: até ${brl(Math.max(0,c.porVazio))} em cada.`:`Falta 1 domingo sem lugar: até ${brl(Math.max(0,c.porVazio))} nele.`)
     : (c.resto>=0?'Todos os domingos já têm plano.':'O plano passou do orçamento.');
