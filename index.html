@@ -308,7 +308,7 @@ const BICHOS = new Set(["7fb17f2988","7fad41ade6","dd935d4ce8","fcddd79d3a","c6d
 const POR_ID = Object.fromEntries(FIGS.map(f=>[f.id,f]));
 const PADRAO_IDS = ["a6054013d8", "c22a518a85", "99eed066d2", "dd935d4ce8", "a59123e573", "add653cd0b", "74f4fd13ca", "a179fc959b", "ae28109ec0", "889d54e550"];
 const ABERTURA = ["e2c1a7ebee", "1a67a065c8", "204c57a75d", "246ac31817", "266ca89446", "27b8287391", "3097421c38", "4cd272dda0", "4f84801fea", "74c0669d30", "74f4fd13ca", "7b15b1bf62", "807a6c490b", "829aef7a17", "889d54e550", "99eed066d2", "a179fc959b", "a59123e573", "a6054013d8", "add653cd0b", "ae28109ec0", "b7b340ed35", "c22a518a85", "c6df90c124", "dd935d4ce8", "dd9621b5be", "ec9f7b7eb1", "f670cf09bd"];
-const endereco = id=>'fig/'+id+'.webp?v=4';   /* mude o numero se um arquivo mudar */
+const endereco = id=>'fig/'+id+'.webp?v=5';   /* mude o numero se um arquivo mudar */
 (function(){var a=document.getElementById("abertura");if(!a)return;
 var fora={};try{fora=JSON.parse(localStorage.getItem("saidas3-"+CASAL_ID)).ocultas||{}}catch(e){}
 var d=ABERTURA.filter(function(i){return !fora[i]});if(!d.length)d=ABERTURA;
